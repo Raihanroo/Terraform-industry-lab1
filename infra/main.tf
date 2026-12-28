@@ -29,6 +29,10 @@ resource "aws_security_group" "server" {
 resource "aws_instance" "server" {
   ami           = data.aws_ssm_parameter.al2023.value
   instance_type = var.instance_type
+  ebs_optimized = true
+
+  #checkov:skip=CKV_AWS_126:Detailed monitoring adds recurring cost and is not needed for this isolated lab.
+  #checkov:skip=CKV2_AWS_41:This isolated instance does not need AWS API access.
 
   subnet_id                   = sort(data.aws_subnets.default.ids)[0]
   associate_public_ip_address = false
